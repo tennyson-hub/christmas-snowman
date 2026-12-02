@@ -274,7 +274,7 @@ async function place() {
   try {
     row = await addSnowman({ name, message, design: sanitizeDesign(design) });
   } catch (e) {
-    console.error(e); btn.disabled = false; btn.textContent = t('place'); return err('errNet');
+    console.error(e); btn.disabled = false; btn.textContent = t('place'); err('errNet'); $('greetError').textContent += e && (e.code || e.message) ? ` (${e.code || e.message})` : ''; return;
   }
   try { localStorage.setItem('lastPost', String(Date.now())); } catch {}
   btn.disabled = false; btn.textContent = t('place');
