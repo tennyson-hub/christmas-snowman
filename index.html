@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0b1430" />
+  <title>ตุ๊กตาหิมะแห่งคำอวยพร · Snowman Wishes</title>
+  <meta name="description" content="ปั้นตุ๊กตาหิมะ 3D ของคุณเอง แล้วฝากคำอวยพรคริสต์มาสไว้กลางหิมะ" />
+  <meta property="og:title" content="ตุ๊กตาหิมะแห่งคำอวยพร ⛄ Merry Christmas" />
+  <meta property="og:description" content="ปั้นตุ๊กตาหิมะ 3D ของคุณเอง แล้วฝากคำอวยพรคริสต์มาสไว้กลางหิมะ" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="pill icon" id="btnHome" aria-label="home">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+    </button>
+    <button class="pill lang" id="btnLang"><span data-l="th">ไทย</span><span class="sep">|</span><span data-l="en">EN</span></button>
+    <button class="pill icon" id="btnSound" aria-label="sound">
+      <svg class="on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <button class="pill support" id="btnSupport" data-i18n="support">สนับสนุน</button>
+  </header>
+
+  <!-- Home -->
+  <section class="panel home" id="panelHome">
+    <h1 class="title" data-i18n="title">ตุ๊กตาหิมะแห่งคำอวยพร</h1>
+    <p class="subtitle" data-i18n="subtitle"></p>
+    <p class="count" id="count"></p>
+    <button class="cta" id="btnStart" data-i18n="start">ปั้นตุ๊กตาหิมะ</button>
+    <p class="hint" data-i18n="tapHint"></p>
+  </section>
+
+  <!-- Designer -->
+  <section class="panel sheet hidden" id="panelDesign">
+    <nav class="tabs" id="tabs"></nav>
+    <div class="options" id="options"></div>
+    <div class="row actions">
+      <button class="ghost" id="btnBack1" data-i18n="back">กลับ</button>
+      <button class="ghost" id="btnRandom" data-i18n="random">สุ่ม</button>
+      <button class="cta small" id="btnNext" data-i18n="next">ถัดไป</button>
+    </div>
+  </section>
+
+  <!-- Greeting -->
+  <section class="panel sheet hidden" id="panelGreet">
+    <h2 data-i18n="greetTitle">เขียนคำอวยพร</h2>
+    <input id="inName" maxlength="30" autocomplete="off" />
+    <div class="ta-wrap">
+      <textarea id="inMsg" maxlength="200" rows="3"></textarea>
+      <span class="counter" id="msgCount">0/200</span>
+    </div>
+    <p class="error" id="greetError"></p>
+    <div class="row actions">
+      <button class="ghost" id="btnBack2" data-i18n="back">กลับ</button>
+      <button class="cta small" id="btnPlace" data-i18n="place">วางตุ๊กตาหิมะ</button>
+    </div>
+  </section>
+
+  <!-- Ending -->
+  <section class="ending hidden" id="ending">
+    <div class="ending-inner">
+      <div class="merry">Merry Christmas</div>
+      <div class="merry-sub" data-i18n="merrySub">สุขสันต์วันคริสต์มาส</div>
+      <blockquote class="wish" id="endWish"></blockquote>
+      <div class="row wrap">
+        <button class="ghost light" id="btnSave" data-i18n="saveImg">บันทึกรูป</button>
+        <button class="ghost light" id="btnShare" data-i18n="share">แชร์</button>
+      </div>
+      <div class="row wrap">
+        <button class="cta small" id="btnSeeAll" data-i18n="seeAll">ดูตุ๊กตาของทุกคน</button>
+        <button class="ghost light" id="btnAgain" data-i18n="makeAnother">ปั้นอีกตัว</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wish card (tap a snowman) -->
+  <div class="card hidden" id="card">
+    <button class="x" id="cardClose" aria-label="close">×</button>
+    <div class="card-name" id="cardName"></div>
+    <div class="card-msg" id="cardMsg"></div>
+    <div class="card-date" id="cardDate"></div>
+  </div>
+
+  <!-- Support modal -->
+  <div class="modal hidden" id="modalSupport">
+    <div class="modal-box">
+      <h2 data-i18n="supportTitle">สนับสนุนผู้สร้าง</h2>
+      <p data-i18n="supportBody"></p>
+      <img id="qr" src="/promptpay.png" alt="PromptPay QR" />
+      <p class="muted" id="qrSoon" data-i18n="comingSoon"></p>
+      <button class="cta small" id="supportClose" data-i18n="close">ปิด</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="loading" id="loading"><div class="flake">❄</div></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
